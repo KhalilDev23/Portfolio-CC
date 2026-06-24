@@ -63,4 +63,57 @@ document.addEventListener('DOMContentLoaded', () => {
     faders.forEach(fader => {
         fader.classList.add('fade-in');
     });
+
+    // Testimonial slider
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('.dot');
+    let currentIndex = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+        currentIndex = index;
+    }
+
+    function nextSlide() {
+        let next = currentIndex + 1;
+        if (next >= slides.length) next = 0;
+        showSlide(next);
+    }
+
+    function startSlider() {
+        slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopSlider() {
+        clearInterval(slideInterval);
+    }
+
+    // Dot click
+    dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+            showSlide(idx);
+            // Restart interval on manual change
+            stopSlider();
+            startSlider();
+        });
+    });
+
+    // Initialize slider
+    if (slides.length > 0) {
+        showSlide(0);
+        startSlider();
+    }
+
+    // Pause slider on hover (optional)
+    const testimonialSlider = document.querySelector('.testimonial-slider');
+    if (testimonialSlider) {
+        testimonialSlider.addEventListener('mouseenter', stopSlider);
+        testimonialSlider.addEventListener('mouseleave', startSlider);
+    }
 });
